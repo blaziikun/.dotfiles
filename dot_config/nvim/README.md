@@ -16,7 +16,7 @@ config on Mac, Windows and Arch. The full guide (why it works, rebuilding it, fi
 | `lua/ui/palettes/` | One palette per custom theme (the colours) |
 | `lua/ui/groups/` | Which colour each highlight group gets, shared by every palette |
 | `colors/` | One small file per theme, plus `approved.json` (my picker's list and order) |
-| `after/ftplugin/` | Per-language settings: C++, markdown, Python, TeX |
+| `after/ftplugin/` | Per-language settings (C++ so far) |
 
 ## Keys I use most
 

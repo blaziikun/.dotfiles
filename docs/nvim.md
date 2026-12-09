@@ -67,7 +67,7 @@ There are also a few **magic folder names** Neovim scans by itself, no `require`
 | --- | --- |
 | `lua/` | where `require("x.y")` looks (`lua/x/y.lua`) |
 | `colors/` | every file here = a theme name for `:colorscheme` |
-| `after/ftplugin/` | `python.lua` runs every time a Python file opens (after Neovim's own defaults, so mine win) |
+| `after/ftplugin/` | `cpp.lua` runs every time a C++ file opens (after Neovim's own defaults, so mine win) |
 
 That's the whole trick. If something isn't loading, it's either not `require`d or it's in the wrong magic folder.
 

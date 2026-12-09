@@ -1,0 +1,14 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# run_onchange_install-arch.sh.tmpl
+# Installs packages/pacman.txt on Arch. Runs again only when that list changes.
+# pacman.txt: {{ include "packages/pacman.txt" | sha256sum }}
+
+if ! command -v pacman >/dev/null 2>&1; then
+    echo "Not Arch (no pacman), skipping package install." >&2
+    exit 0
+fi
+
+# Strip comments and blank lines, then install whatever isn't there yet.
+sed 's/#.*//' "{{ .chezmoi.sourceDir }}/packages/pacman.txt" | xargs sudo pacman -S --needed --noconfirm
+{{ end -}}

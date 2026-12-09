@@ -1,0 +1,21 @@
+{
+  "order": [
+    "sayel-night",
+    "sayu-light",
+    "ayu-light",
+    "lamplight",
+    "doodelbob",
+    "chalkbob",
+    "icy-winter",
+    "default",
+    "darkness",
+    "wildcharm",
+    "quiet",
+    "expresso",
+    "terafox",
+    "duskfox",
+    "nightfox"
+  ],
+  "approved": ["ayu-light", "default", "duskfox", "nightfox", "quiet", "terafox", "wildcharm"],
+  "hidden": []
+}

@@ -1,0 +1,38 @@
+# packages/pacman.txt
+# What Arch installs for my terminal and Neovim setup. chezmoi installs these
+# with `pacman -S --needed` (run_onchange_install-arch.sh.tmpl).
+#
+# From my NeoVim Build Guide, NOT YET CHECKED against the real Arch machine.
+# Run tools/scan-arch.sh before the first `chezmoi apply` there: texlive alone
+# is several GB, and --noconfirm won't ask.
+# The system itself (kernel, bootloader, Hyprland, drivers) belongs in arch-setup.
+
+# ── build tools ──
+base-devel
+git
+
+# ── Neovim and what it uses ──
+neovim
+ripgrep
+fd
+fzf
+tree-sitter-cli
+nodejs
+npm
+python
+lazygit
+glow
+
+# ── shell ──
+starship
+zoxide
+chezmoi
+
+# ── terminal + font ──
+kitty
+ttf-ibm-plex
+
+# ── LaTeX (vimtex) ──
+texlive
+zathura
+zathura-pdf-mupdf

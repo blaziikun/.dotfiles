@@ -1,0 +1,12 @@
+# .gitignore: never in the repo
+.DS_Store
+*.swp
+*~
+
+# secrets, if one ever gets copied here by mistake
+*.key
+*.pem
+id_*
+.env
+private-words
+secrets*

@@ -1,0 +1,12 @@
+{{ if eq .chezmoi.os "windows" -}}
+# run_onchange_install-windows.ps1.tmpl
+# Installs every winget ID in packages/winget.txt. Runs again only when that list changes.
+# winget.txt: {{ include "packages/winget.txt" | sha256sum }}
+
+Get-Content "{{ .chezmoi.sourceDir }}\packages\winget.txt" |
+    ForEach-Object { ($_ -replace '#.*', '').Trim() } |
+    Where-Object { $_ } |
+    ForEach-Object {
+        winget install --id $_ --exact --silent --accept-package-agreements --accept-source-agreements
+    }
+{{ end -}}

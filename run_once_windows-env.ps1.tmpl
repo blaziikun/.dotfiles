@@ -1,0 +1,32 @@
+{{ if eq .chezmoi.os "windows" -}}
+# run_once_windows-env.ps1.tmpl
+# Once per Windows machine, so Windows reads my configs from the same places as
+# the Mac and Arch:
+#   XDG_CONFIG_HOME  nvim reads ~/.config/nvim instead of AppData\Local\nvim
+#   STARSHIP_CONFIG  starship reads ~/.config/starship/starship.toml
+#   profile.ps1      PowerShell loads ~/.config/powershell/profile.ps1
+# The variables apply to terminals opened after this runs.
+
+# Stop at the first error, so chezmoi sees the failure and runs this again on the
+# next apply instead of marking it done.
+$ErrorActionPreference = "Stop"
+
+[Environment]::SetEnvironmentVariable("XDG_CONFIG_HOME", "$env:USERPROFILE\.config", "User")
+[Environment]::SetEnvironmentVariable("STARSHIP_CONFIG", "$env:USERPROFILE\.config\starship\starship.toml", "User")
+
+# One line in each PowerShell's own profile that loads mine. GetFolderPath finds
+# Documents even when OneDrive has moved it. Anything already in those files stays.
+$line = '. "$HOME\.config\powershell\profile.ps1"'
+$documents = [Environment]::GetFolderPath("MyDocuments")
+if (-not $documents) { $documents = Join-Path $HOME "Documents" }
+foreach ($folder in "PowerShell", "WindowsPowerShell") {
+    $profilePath = Join-Path $documents "$folder\profile.ps1"
+    New-Item -ItemType Directory -Force -Path (Split-Path $profilePath) | Out-Null
+    $current = if (Test-Path $profilePath) { Get-Content -Raw $profilePath } else { "" }
+    if ($current -notlike "*.config\powershell\profile.ps1*") {
+        Add-Content -Path $profilePath -Value $line
+        Write-Host "Added my profile to $profilePath"
+    }
+}
+Write-Host "Set XDG_CONFIG_HOME and STARSHIP_CONFIG. Open a new terminal for them to apply."
+{{ end -}}

@@ -1,0 +1,16 @@
+# ~/.zshrc
+# My shell on the Mac (and Arch, if it runs zsh). Managed by chezmoi: edit this
+# file as normal, then `chezmoi re-add` to save the change into the repo.
+
+# Prompt: starship, with its config in its own folder
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+eval "$(starship init zsh)"
+
+# nvim for anything that opens an editor (`chezmoi edit`, `git commit`)
+export EDITOR=nvim
+
+# Let me paste commands that have `# notes` after them
+setopt interactivecomments
+
+# My own scripts
+export PATH="$HOME/.local/bin:$PATH"

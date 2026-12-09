@@ -1,0 +1,57 @@
+# This is the configuration file for Ghostty.
+
+# 1-7 are dark, 8-15 are light
+# 0 (black): haxor_blue - 010921
+# 1 (wine red): monalisa - 9b291c
+# 2 (green): djangorebornagain - 41a83e
+# 3 (yellow): belafante day - 97522c
+# 4 (royal blue): underthesea - 00599d
+# 5 (purple): purple rain - 815bb5
+# 6 (teal): neobones-light - 3b8992
+# 7 (white): ryuuko - ececec
+# 8 (charcoal): sayel - 101010
+# 9 (fire orange): haxor_red - ff1010
+# 10 (lime): matrix - 90d762
+# 10-alternative (lime): crayonponyfish - 8dff57
+# 11 (yellow): belafante night - eaa549
+# 12 (sea blue): spring - 1dd3ee
+# 13 (bubblegum pink): pro light - ff7eff
+# 13-alternative (candyfloss pink): purplepeter - e78fcd
+# 14 (teal): ayu-light - 7ff1cb
+# 15 (cream): solasrised-dark patched - fcf4dc
+# mellow - pink
+# foreground = #ffffff
+# cursor-color = #ffffff
+# cursor-text = #577d8d
+# selection-background = #4d5e65
+# selection-foreground = #b7cbcb
+
+theme = sayel
+
+# background = 000000
+background = 303030
+background-opacity = 0.7
+background-blur = true
+
+window-padding-x = 2
+split-divider-color = 577d8d
+
+# keybind = global:cmd+backquote=toggle_quick_terminal
+# font-family = "JetBrainsMono NF"
+# font-family = "AnonymicePro Nerd Font"
+font-family = "IBM Plex Mono"
+# font-family = "Iosevka Term"
+# font-family = "Lilex"
+font-size = 13
+font-style = Light
+adjust-cell-height = 10%
+
+# Hides the gray title bar so the terminal colors go to the very top
+macos-titlebar-style = transparent
+
+# Optional: Hides the "proxy icon" (the little folder icon) for a cleaner look
+macos-titlebar-proxy-icon = hidden
+font-feature = "calt"
+
+# Option key acts as Alt, so nvim's Alt+h/j/k/l window keys work
+macos-option-as-alt = true

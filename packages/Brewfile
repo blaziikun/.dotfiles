@@ -1,0 +1,61 @@
+# packages/Brewfile
+# ─────────────────────────────────────────────────────────────────
+#  Everything my Mac installs with Homebrew. chezmoi runs it on a new Mac
+#  (run_onchange_install-mac.sh.tmpl) and again whenever this file changes.
+#  By hand:  brew bundle --file=packages/Brewfile
+#
+#  Started from `brew bundle dump` on my Mac, 18 Nov 2026, then grouped.
+#  After installing something new, either add a line here, or dump again
+#  and copy the new lines over:
+#    brew bundle dump --describe --force --file=~/Desktop/Brewfile
+# ─────────────────────────────────────────────────────────────────
+
+tap "nikitabobko/tap"            # where AeroSpace comes from
+
+# ── shell ────────────────────────────────────────────────────────
+brew "starship"                  # the prompt
+brew "fzf"                       # fuzzy finder
+
+# ── Neovim and what it uses ──────────────────────────────────────
+brew "neovim"
+brew "git"                       # newer than Apple's
+brew "ripgrep"                   # telescope live grep
+brew "tree-sitter-cli"           # nvim-treesitter builds its parsers with it
+brew "lazygit"                   # <leader>lg
+brew "glow"                      # :Glow (markdown in the terminal)
+brew "lua"
+brew "luarocks"                  # Lua packages (some plugins want it)
+
+# ── languages and compilers ──────────────────────────────────────
+brew "node"
+brew "deno"                      # JavaScript and TypeScript runtime
+brew "python@3.14"
+brew "gcc"
+brew "llvm"
+brew "clang-format"
+npm  "pnpm"                      # faster, stricter npm
+brew "uv"                        # Python versions and packages, per project
+brew "ollama"                    # local models, run on this Mac
+
+# ── apps ─────────────────────────────────────────────────────────
+cask "ghostty"                   # terminal
+cask "nikitabobko/tap/aerospace" # tiling window manager
+cask "jordanbaird-ice"           # menu bar manager
+cask "launchos"                  # Launchpad replacement
+cask "bitwarden"                 # passwords, backup codes, SSH keys
+
+# ── not in the dump: installed by hand, or new ───────────────────
+# A fresh Mac gets them from here. On this Mac, brew says they already
+# exist; hand each one over once with  `brew install --cask --adopt <name>`.
+cask "font-ibm-plex-mono"        # Ghostty's font
+cask "zen"                       # my browser
+cask "zed"                       # my editor
+brew "chezmoi"                   # these dotfiles (new: the install line puts it in ./bin otherwise)
+brew "gh"                        # GitHub sign-in for pushing (new)
+brew "git-lfs"                   # large files in git; my .gitconfig already uses it
+
+# ── suggestions, not installed yet: uncomment to add ─────────────
+# brew "fd"                      # faster file search for telescope
+# brew "zoxide"                  # `z <folder>` jumps there
+# cask "mactex-no-gui"           # LaTeX for vimtex
+# cask "skim"                    # PDF viewer vimtex syncs with

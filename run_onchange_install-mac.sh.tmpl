@@ -1,0 +1,16 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# run_onchange_install-mac.sh.tmpl
+# Installs everything in packages/Brewfile. chezmoi runs this on the first
+# `apply`, then again only when the Brewfile changes (its hash is below).
+# Brewfile: {{ include "packages/Brewfile" | sha256sum }}
+
+if ! command -v brew >/dev/null 2>&1; then
+    echo "Homebrew isn't installed (or isn't on PATH yet). See docs/mac.md, step 3." >&2
+    exit 1
+fi
+
+# One failed item (e.g. an app already installed by hand) shouldn't stop the rest.
+brew bundle --file="{{ .chezmoi.sourceDir }}/packages/Brewfile" \
+    || echo "Some Brewfile items didn't install; see above. Everything else did."
+{{ end -}}

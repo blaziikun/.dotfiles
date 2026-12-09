@@ -1,0 +1,39 @@
+# ~/.config/starship/starship.toml
+# My prompt, the same on Mac, Windows and Arch.
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+
+[character]
+success_symbol = "[➜](bold green)"
+
+# user@host only shows over SSH (starship's own default), so my machines never
+# put either name on screen and a screenshot is safe as it is
+[username]
+style_user = "bold blue"
+format = "[$user]($style)@"
+
+[hostname]
+style = "bold dimmed green"
+format = "[$hostname]($style) in "
+
+[directory]
+truncation_length = 3
+style = "bold cyan"
+
+# no "via Python/Node/…" and no package versions
+[package]
+disabled = true
+
+[python]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[ruby]
+disabled = true
+
+[golang]
+disabled = true

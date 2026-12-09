@@ -1,0 +1,17 @@
+{{/* .chezmoi.toml.tmpl
+     chezmoi turns this into its own config the first time it runs on a machine.
+     It asks two questions once, and remembers the answers on that machine only,
+     so neither ends up in the repo. dot_gitconfig.tmpl fills them in. */}}
+{{- $name  := promptStringOnce . "name"  "Git name (as on GitHub)" -}}
+{{- $email := promptStringOnce . "email" "Git email (the …@users.noreply.github.com one)" -}}
+
+# Remembers where this machine keeps the repo: ~/.local/share/chezmoi unless init was
+# given --source, so a repo kept with my other projects stays found.
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+    name  = {{ $name | quote }}
+    email = {{ $email | quote }}
+
+[diff]
+    exclude = ["scripts"]   # `chezmoi diff` shows file changes, not the install scripts

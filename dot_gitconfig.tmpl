@@ -1,0 +1,41 @@
+# ~/.gitconfig
+# Made by chezmoi from dot_gitconfig.tmpl. Name and email are asked once per
+# machine (.chezmoi.toml.tmpl), so they never sit in the repo.
+
+[user]
+    name  = {{ .name }}
+    email = {{ .email }}
+
+[init]
+    defaultBranch = master  # my private repos; public ones get `git init -b main`
+{{- if lookPath "git-lfs" }}
+
+# Large files (git lfs install writes this)
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+{{- end }}
+
+{{- if eq .chezmoi.os "windows" }}
+[core]
+    autocrlf = input        # check out as-is, commit LF (with .gitattributes)
+{{- end }}
+
+[alias]
+    ci = !TZ=UTC git commit # `git ci` stamps the commit time in UTC
+{{- if lookPath "gh" }}
+
+# Sign in to GitHub through gh (what `gh auth setup-git` writes)
+[credential "https://github.com"]
+    helper =
+    helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+    helper =
+    helper = !gh auth git-credential
+{{- end }}
+
+# Anything only this machine needs. chezmoi never touches this file.
+[include]
+    path = ~/.gitconfig.local

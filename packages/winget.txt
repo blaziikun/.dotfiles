@@ -1,0 +1,27 @@
+# packages/winget.txt
+# What Windows installs, one winget ID per line. chezmoi installs them
+# (run_onchange_install-windows.ps1.tmpl). From my NeoVim Build Guide {3},
+# NOT YET CHECKED against the real PC: run tools/scan-windows.ps1 first.
+# Find an ID with:  winget search <name>
+
+# ── terminal + shell ──
+wez.wezterm
+Microsoft.PowerShell
+Starship.Starship
+ajeetdsouza.zoxide
+twpayne.chezmoi
+
+# ── Neovim and what it uses ──
+Neovim.Neovim
+Git.Git
+BurntSushi.ripgrep.MSVC
+sharkdp.fd
+junegunn.fzf
+tree-sitter.tree-sitter-cli
+OpenJS.NodeJS.LTS
+Python.Python.3.12
+JesseDuffield.lazygit
+charmbracelet.glow
+
+# ── LaTeX viewer (vimtex) ──
+SumatraPDF.SumatraPDF

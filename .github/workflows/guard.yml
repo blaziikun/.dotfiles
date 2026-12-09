@@ -1,0 +1,33 @@
+# .github/workflows/guard.yml
+# On every push and pull request: my identity guard (tools/guard.sh) and a
+# secret scan (gitleaks). Nothing here deploys or writes, so it only gets read access.
+name: guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # whole history, so commit authors and old commits are checked too
+
+      - name: Identity guard
+        # Pull requests from forks get no secrets: the guard then fails, which is
+        # what I want (I read those by hand anyway).
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+        run: |
+          sudo apt-get install -y -qq libimage-exiftool-perl >/dev/null
+          ./tools/guard.sh
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

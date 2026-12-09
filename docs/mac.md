@@ -137,6 +137,8 @@ brew install --cask --adopt zen zed
 brew bundle --file="$(chezmoi source-path)/packages/Brewfile"
 ```
 
+If adopting fails with `Operation not permitted` on `/Applications/Zen.app`, macOS is protecting the app from changes: System Settings → Privacy & Security → App Management → turn on the terminal (Ghostty), open a new tab, run the two lines again.
+
 If `font-ibm-plex-mono` complains the same way, the font's already there and works as it is. Brew only needs it on a fresh Mac.
 
 > macOS settings (Dock, key repeat, Finder, trackpad) aren't scripted yet. The scan prints what this Mac has set, which is what `run_once_macos-defaults.sh` will be built from.

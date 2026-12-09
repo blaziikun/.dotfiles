@@ -10,6 +10,11 @@ if ! command -v brew >/dev/null 2>&1; then
     exit 1
 fi
 
+# AeroSpace comes from its maker's own tap, which newer Homebrew ignores until it's
+# trusted. Trust that one cask, not the whole tap. Older Homebrew has no `trust`.
+brew tap nikitabobko/tap >/dev/null 2>&1
+brew trust --cask nikitabobko/tap/aerospace >/dev/null 2>&1 || true
+
 # One failed item (e.g. an app already installed by hand) shouldn't stop the rest.
 brew bundle --file="{{ .chezmoi.sourceDir }}/packages/Brewfile" \
     || echo "Some Brewfile items didn't install; see above. Everything else did."

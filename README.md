@@ -62,6 +62,7 @@ To take one part instead:
 | changed a config | `chezmoi re-add`, then `chezmoi push` |
 | pulled changes on another machine | `chezmoi update` |
 | want to see what would change | `chezmoi diff` |
+| want everything up to date | `topgrade` |
 
 Everything else (templates, scripts, fixes) is in [`docs/chezmoi.md`](docs/chezmoi.md).
 

@@ -1,0 +1,29 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# run_once_macos-defaults.sh.tmpl
+# My macOS settings, from tools/scan-mac.sh on 9 Dec 2026. Only what differs from a
+# fresh Mac. chezmoi runs this once per machine; run it again by hand any time.
+
+# Look and scrolling
+defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false   # "natural" scrolling off
+
+# Dock: hidden, large, no recent apps, minimise into the app's icon
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock tilesize -int 81
+defaults write com.apple.dock show-recents -bool false
+defaults write com.apple.dock minimize-to-application -bool true
+
+# Finder: path bar, icon view, new windows open at home
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder FXPreferredViewStyle -string icnv
+defaults write com.apple.finder NewWindowTarget -string PfHm
+
+# Trackpad: tap to click; Stage Manager off
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+defaults write com.apple.WindowManager GloballyEnabled -bool false
+
+killall Dock Finder 2>/dev/null || true
+{{ end -}}

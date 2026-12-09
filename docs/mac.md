@@ -141,4 +141,4 @@ If adopting fails with `Operation not permitted` on `/Applications/Zen.app`, mac
 
 If `font-ibm-plex-mono` complains the same way, the font's already there and works as it is. Brew only needs it on a fresh Mac.
 
-> macOS settings (Dock, key repeat, Finder, trackpad) aren't scripted yet. The scan prints what this Mac has set, which is what `run_once_macos-defaults.sh` will be built from.
+> macOS settings (Dock, Finder, trackpad, dark mode) are in `run_once_macos-defaults.sh.tmpl`, from the 9 Dec scan. chezmoi runs it once per machine. After changing a setting by hand, run the scan again and copy the new value in.

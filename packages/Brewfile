@@ -36,6 +36,12 @@ brew "clang-format"
 npm  "pnpm"                      # faster, stricter npm
 brew "uv"                        # Python versions and packages, per project
 brew "ollama"                    # local models, run on this Mac
+brew "gitleaks"                  # secret scan before anything is pushed or stored
+brew "pre-commit"                # git hooks, per project
+
+# ── keeping it all current ───────────────────────────────────────
+brew "topgrade"                  # one command updates brew, apps, npm, uv, cargo, rustup
+brew "mas"                       # Mac App Store from the terminal (lines below, by id)
 
 # ── apps ─────────────────────────────────────────────────────────
 cask "ghostty"                   # terminal
@@ -43,6 +49,40 @@ cask "nikitabobko/tap/aerospace" # tiling window manager
 cask "jordanbaird-ice"           # menu bar manager
 cask "launchos"                  # Launchpad replacement
 cask "bitwarden"                 # passwords, backup codes, SSH keys
+cask "raycast"                   # launcher
+cask "cleanshot"                 # screenshots and recordings
+cask "shottr"                    # quick screenshots, measuring, OCR
+cask "screen-studio"             # screen recordings for demos
+cask "the-unarchiver"            # every archive format
+
+# ── browsers ─────────────────────────────────────────────────────
+cask "firefox"
+cask "google-chrome"
+cask "brave-browser"
+
+# ── building and design ──────────────────────────────────────────
+cask "claude"
+cask "github"                    # GitHub Desktop
+cask "figma"
+cask "framer"
+cask "pitch"                     # decks
+
+# ── notes, reading, mail, privacy ────────────────────────────────
+cask "notion"
+cask "notion-calendar"
+cask "raindropio"                # bookmarks
+cask "koodo-reader"              # books
+cask "proton-mail"
+cask "proton-drive"
+cask "protonvpn"
+cask "ente-auth"                 # 2FA codes
+
+# ── talking and remote ───────────────────────────────────────────
+cask "discord"
+cask "whatsapp"
+cask "zoom"
+cask "microsoft-teams"
+cask "parsec"                    # remote into the PC
 
 # ── not in the dump: installed by hand, or new ───────────────────
 # A fresh Mac gets them from here. On this Mac, brew says they already

@@ -18,4 +18,11 @@ brew trust --cask nikitabobko/tap/aerospace >/dev/null 2>&1 || true
 # One failed item (e.g. an app already installed by hand) shouldn't stop the rest.
 brew bundle --file="{{ .chezmoi.sourceDir }}/packages/Brewfile" \
     || echo "Some Brewfile items didn't install; see above. Everything else did."
+
+# Apps that are mine alone live in a Brewfile that never enters this repo. If this
+# machine has one, install it too. After editing it: brew bundle --file=<it>
+private="$HOME/.config/sayel/Brewfile.private"
+if [ -f "$private" ]; then
+    brew bundle --file="$private" || echo "Some private Brewfile items didn't install."
+fi
 {{ end -}}
